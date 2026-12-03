@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantau Sendangmulyo - Transparansi Anggaran Kelurahan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+
+  <div class="sim-strip" role="note">
+    <div class="sim-strip-inner">
+      <span><strong>Data Contoh Simulasi TA 2026</strong> untuk prototipe Kelurahan Sendangmulyo (bukan dokumen DPA resmi dan tidak memuat data pribadi warga).</span>
+      <span>Sumber konteks: sendangmulyo.semarangkota.go.id &amp; PPID Kota Semarang</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#ringkasan" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Pantau Sendangmulyo</span><br>
+          <span class="brand-loc">Kelurahan Sendangmulyo, Kec. Tembalang, Kota Semarang</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama 5 layar">
+        <a href="#ringkasan" class="nav-btn" data-nav="ringkasan">Ringkasan</a>
+        <a href="#kegiatan" class="nav-btn" data-nav="kegiatan">Kegiatan</a>
+        <a href="#detail/SM-2026-01" class="nav-btn" data-nav="detail">Detail</a>
+        <a href="#aspirasi" class="nav-btn" data-nav="aspirasi">Aspirasi <span id="nav-asp-badge" class="nav-count" hidden>0</span></a>
+        <a href="#admin" class="nav-btn" data-nav="admin">Admin Simulasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <!-- LAYAR 1: RINGKASAN ANGGARAN -->
+    <section id="screen-ringkasan" class="screen" aria-labelledby="h-ringkasan">
+      <div class="screen-head">
+        <div>
+          <h1 id="h-ringkasan">Ringkasan anggaran Kelurahan Sendangmulyo</h1>
+          <p class="lead-copy">Gambaran alokasi dana pembangunan dan pemberdayaan kelurahan Tahun Anggaran 2026 yang bersumber dari APBD Kota Semarang dan usulan Musrenbangkel.</p>
+        </div>
+        <a href="#kegiatan" class="btn btn-primary">Lihat semua kegiatan</a>
+      </div>
+
+      <div class="ledger-band">
+        <div class="ledger-figures">
+          <div class="ledger-cell is-primary">
+            <p class="figure-label">Total pagu anggaran TA 2026</p>
+            <p id="sum-pagu" class="figure-value num">Rp 0</p>
+            <p id="sum-kegiatan-count" class="figure-meta">0 program kegiatan terdaftar</p>
+          </div>
+          <div class="ledger-cell">
+            <p class="figure-label">Realisasi terserap</p>
+            <p id="sum-realisasi" class="figure-value num">Rp 0</p>
+            <p id="sum-serapan-text" class="figure-meta">0% dari total pagu</p>
+          </div>
+          <div class="ledger-cell">
+            <p class="figure-label">Sisa anggaran belum terealisasi</p>
+            <p id="sum-sisa" class="figure-value num">Rp 0</p>
+            <p class="figure-meta">Termasuk kegiatan berjalan dan direncanakan</p>
+          </div>
+        </div>
+        <div class="absorption-row">
+          <div class="absorption-top">
+            <span>Tingkat penyerapan anggaran keseluruhan</span>
+            <strong id="sum-serapan-pct" class="num">0%</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="sum-serapan-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-split">
+        <div class="surface-block">
+          <h2 class="flush-top">Alokasi dan realisasi per bidang</h2>
+          <div id="bidang-chart-wrap" class="block-body"></div>
+        </div>
+
+        <div class="surface-block">
+          <h2 class="flush-top">Status pelaksanaan kegiatan</h2>
+          <ul id="status-breakdown" class="status-list"></ul>
+          <div class="block-actions">
+            <a href="#aspirasi" class="btn btn-secondary btn-sm">Ajukan pertanyaan warga</a>
+            <a href="#admin" class="btn btn-secondary btn-sm">Coba simulasi admin</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 2: DAFTAR KEGIATAN & MUSRENBANG -->
+    <section id="screen-kegiatan" class="screen" aria-labelledby="h-kegiatan" hidden>
+      <div class="screen-head">
+        <div>
+          <h1 id="h-kegiatan">Daftar kegiatan dan proyek Musrenbang</h1>
+          <p class="lead-copy">Telusuri program fisik maupun pemberdayaan masyarakat berdasarkan bidang, status pelaksanaan, atau lokasi RW.</p>
+        </div>
+        <a href="#aspirasi" class="btn btn-primary">Tanyakan suatu kegiatan</a>
+      </div>
+
+      <form id="filter-form" class="toolbar">
+        <div class="field">
+          <label for="f-bidang">Bidang</label>
+          <select id="f-bidang">
+            <option value="">Semua bidang</option>
+            <option value="Infrastruktur">Infrastruktur</option>
+            <option value="Pemberdayaan Masyarakat">Pemberdayaan Masyarakat</option>
+            <option value="Kesehatan & Sosial">Kesehatan &amp; Sosial</option>
+            <option value="Lingkungan">Lingkungan</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-status">Status</label>
+          <select id="f-status">
+            <option value="">Semua status</option>
+            <option value="selesai">Selesai</option>
+            <option value="berjalan">Sedang berjalan</option>
+            <option value="direncanakan">Direncanakan</option>
+          </select>
+        </div>
+        <div class="field toolbar-grow">
+          <label for="f-query">Cari nama kegiatan atau RW</label>
+          <input type="text" id="f-query" placeholder="Mis. drainase, balai RW, UMKM, atau RW 07">
+        </div>
+        <button type="button" id="btn-reset-filter" class="btn btn-secondary">Reset filter</button>
+      </form>
+
+      <div id="kegiatan-table-container"></div>
+    </section>
+
+    <!-- LAYAR 3: DETAIL REALISASI KEGIATAN -->
+    <section id="screen-detail" class="screen" aria-labelledby="h-detail" hidden>
+      <div class="screen-head">
+        <div>
+          <h1 id="h-detail">Detail realisasi kegiatan</h1>
+          <p id="detail-subtitle" class="lead-copy"></p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center;">
+          <label for="detail-switcher" class="muted" style="font-size: 0.85rem;">Pilih kegiatan:</label>
+          <select id="detail-switcher" style="width: auto; min-width: 240px;"></select>
+          <a href="#kegiatan" class="btn btn-secondary">Kembali ke daftar</a>
+        </div>
+      </div>
+
+      <div id="detail-content"></div>
+    </section>
+
+    <!-- LAYAR 4: TANYA & ASPIRASI WARGA -->
+    <section id="screen-aspirasi" class="screen" aria-labelledby="h-aspirasi" hidden>
+      <div class="screen-head">
+        <div>
+          <h1 id="h-aspirasi">Tanya dan aspirasi warga</h1>
+          <p class="lead-copy">Sampaikan pertanyaan terkait penggunaan anggaran atau usulan prioritas wilayah RW Anda secara transparan.</p>
+        </div>
+      </div>
+
+      <div class="two-col-layout">
+        <div class="surface-block">
+          <h2 class="flush-top">Kirim pertanyaan atau usulan</h2>
+          <div class="privacy-box" style="margin-bottom: var(--s-4);">
+            <strong>Pelindungan data warga:</strong> Formulir ini sengaja tidak meminta NIK, nama pribadi, nomor telepon, maupun alamat rumah. Mohon jangan menuliskan data pribadi di kolom pesan.
+          </div>
+          <div id="asp-feedback" class="feedback" role="status" hidden></div>
+
+          <form id="asp-form" class="form-stack">
+            <div class="form-row">
+              <div class="field">
+                <label for="asp-rw">Wilayah RW</label>
+                <select id="asp-rw" required>
+                  <option value="">Pilih wilayah RW</option>
+                  <option value="RW 01">RW 01</option>
+                  <option value="RW 02">RW 02</option>
+                  <option value="RW 03">RW 03</option>
+                  <option value="RW 04">RW 04</option>
+                  <option value="RW 05">RW 05</option>
+                  <option value="RW 06">RW 06</option>
+                  <option value="RW 07">RW 07</option>
+                  <option value="RW 08">RW 08</option>
+                  <option value="RW 09">RW 09</option>
+                  <option value="RW 10">RW 10</option>
+                  <option value="RW 11">RW 11</option>
+                  <option value="RW 12">RW 12</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="asp-topik">Topik pertanyaan atau usulan</label>
+                <input type="text" id="asp-topik" maxlength="120" placeholder="Mis. Jadwal pengerjaan drainase RW 03" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="asp-pesan">Uraian pertanyaan atau usulan</label>
+              <textarea id="asp-pesan" maxlength="500" placeholder="Tuliskan pertanyaan mengenai anggaran atau usulan perbaikan lingkungan (tanpa NIK/alamat pribadi)" required></textarea>
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary">Kirim ke kelurahan</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="surface-block">
+          <h2 class="flush-top">Daftar tanya jawab publik</h2>
+          <div id="asp-list" class="qa-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYAR 5: SIMULASI ADMIN KELURAHAN -->
+    <section id="screen-admin" class="screen" aria-labelledby="h-admin" hidden>
+      <div class="screen-head">
+        <div>
+          <h1 id="h-admin">Simulasi panel admin kelurahan</h1>
+          <p class="lead-copy">Halaman simulasi bagi sekretaris kelurahan atau operator PPID untuk memperbarui progres realisasi dan menanggapi pertanyaan warga. Perubahan tersimpan lokal di browser ini.</p>
+        </div>
+        <button type="button" id="btn-reset-demo" class="btn btn-secondary">Kembalikan data contoh</button>
+      </div>
+
+      <div id="admin-feedback" class="feedback" role="status" hidden></div>
+
+      <div class="two-col-layout">
+        <div class="surface-block">
+          <h2 class="flush-top">Perbarui realisasi kegiatan</h2>
+          <form id="admin-project-form" class="form-stack">
+            <div class="field">
+              <label for="adm-project">Pilih kegiatan</label>
+              <select id="adm-project" required></select>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="adm-status">Status pelaksanaan</label>
+                <select id="adm-status" required>
+                  <option value="direncanakan">Direncanakan</option>
+                  <option value="berjalan">Sedang berjalan</option>
+                  <option value="selesai">Selesai</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="adm-progres">Progres fisik (%)</label>
+                <input type="number" id="adm-progres" min="0" max="100" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="adm-realisasi">Realisasi terserap (Rp)</label>
+              <input type="number" id="adm-realisasi" min="0" step="100000" required>
+              <span id="adm-pagu-hint" class="muted" style="font-size: 0.8rem;"></span>
+            </div>
+            <div class="field">
+              <label for="adm-catatan">Catatan pelaksanaan terbaru</label>
+              <textarea id="adm-catatan" maxlength="400"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan pembaruan kegiatan</button>
+          </form>
+        </div>
+
+        <div class="surface-block">
+          <h2 class="flush-top">Tanggapi pertanyaan warga</h2>
+          <div id="admin-asp-list" class="qa-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Pantau Sendangmulyo - Prototipe Proyek Akhir Komputer dan Masyarakat (UNNES 2026)</span>
+      <span>Kantor Kelurahan Sendangmulyo, Jl. Klipang Raya No. 1, Tembalang, Semarang</span>
+    </div>
+  </footer>
+
+  <script src="js/budget-store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
